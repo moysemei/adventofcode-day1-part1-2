@@ -1,5 +1,5 @@
-import java.io.File;                  // Import the File class
-import java.io.FileNotFoundException; // Import this class to handle errors
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class Main {
@@ -8,7 +8,6 @@ public class Main {
         int pos = 50;
         int countZero = 0;
 
-        // try-with-resources: Scanner will be closed automatically
         try (Scanner myReader = new Scanner(myObj)) {
             while (myReader.hasNextLine()) {
 
@@ -16,6 +15,35 @@ public class Main {
                 char letter = data.charAt(0);
                 String numberStr = data.substring(1);
                 int number = Integer.parseInt(numberStr);
+
+                int crossings = 0;
+
+                if (letter == 'R') {
+                    int t;
+
+                    if (pos == 0) {
+                        t = 100;
+                    } else {
+                        t = 100 - pos;
+                    }
+
+                    if (number >= t) {
+                        crossings = 1 + (number - t) / 100;
+                    }
+
+                } else { // letter == 'L'
+                    int t;
+
+                    if (pos == 0) {
+                        t = 100;
+                    } else {
+                        t = pos;
+                    }
+
+                    if (number >= t) {
+                        crossings = 1 + (number - t) / 100;
+                    }
+                }
 
                 int delta;
 
@@ -34,10 +62,7 @@ public class Main {
                     pos -= 100;
                 }
 
-                if (pos == 0) {
-                    countZero++;
-                }
-
+                countZero += crossings;
 
             }
         } catch (FileNotFoundException e) {
